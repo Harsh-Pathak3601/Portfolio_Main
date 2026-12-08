@@ -1,131 +1,139 @@
-'use client'
+"use client";
 
-import React from 'react'
-import { Spotlight } from './ui/Spotlight'
-import { TextGenerateEffect } from './ui/TextGenerateEffect'
-import MagicButton from './ui/MagicButton'
-import { FaLocationArrow, FaFilePdf } from 'react-icons/fa'
-import Typewriter from 'typewriter-effect'
+import React from "react";
+import { motion } from "framer-motion";
+import { FaLocationArrow, FaFilePdf } from "react-icons/fa6";
+import Typewriter from "typewriter-effect";
+import MagicButton from "./ui/MagicButton";
+import { OrigamiHeron, OrigamiStag, OrigamiButterfly } from "./ui/StudioCompanions";
 
-const Hero = () => {
+export const Hero = () => {
   return (
+    <section
+      id="home"
+      className="relative w-full bg-[#F4EEE5] text-[#352A28] border-b border-[#352A28]/20 overflow-hidden"
+    >
+      <div className="absolute inset-0 architectural-grid pointer-events-none" />
 
-    <section id='Home' className="relative w-full min-h-screen overflow-hidden pt-32 bg-mesh-purple">
-
-     
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <Spotlight
-          className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen"
-          fill="white"
-        />
-        <Spotlight
-          className="hidden md:block top-10 left-full h-[80vh] w-[50vw]"
-          fill="hsl(var(--primary))"
-        />
-        <Spotlight
-          className="hidden md:block top-28 left-80 h-[80vh] w-[50vw]"
-          fill="hsl(var(--purple-glow))"
-        />
+      {/* Subtle Architectural Corner Registration Marks */}
+      <div className="hidden md:block absolute top-6 left-6 w-4 h-4 border-t border-l border-[#352A28]/25 pointer-events-none" />
+      <div className="hidden md:block absolute top-6 right-6 w-4 h-4 border-t border-r border-[#352A28]/25 pointer-events-none" />
+      {/* Animated Origami Butterflies */}
+      <div className="absolute top-6 left-4 sm:top-12 sm:left-[8%] z-20">
+        <OrigamiButterfly delay={0} primaryColor="#C58F91" secondaryColor="#702C43" />
+      </div>
+      <div className="absolute top-8 right-4 sm:top-14 sm:right-[10%] z-20">
+        <OrigamiButterfly delay={1.6} primaryColor="#B8755A" secondaryColor="#702C43" />
+      </div>
+      <div className="hidden lg:block absolute bottom-28 left-[44%] z-20">
+        <OrigamiButterfly delay={3.1} primaryColor="#C58F91" secondaryColor="#B8755A" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="flex min-h-[75vh] flex-col md:flex-row items-center justify-between gap-16">
+      {/* Bottom-left Origami Heron Companion */}
+      <div className="absolute bottom-1 left-2 sm:left-6 xl:left-10 w-24 sm:w-32 md:w-36 lg:w-44 z-20">
+        <OrigamiHeron />
+      </div>
 
+      {/* Bottom-right Origami Stag Companion */}
+      <div className="absolute bottom-1 right-2 sm:right-6 xl:right-10 w-28 sm:w-36 md:w-40 lg:w-48 z-30">
+        <OrigamiStag />
+      </div>
 
-          <div className="flex-1">
-            <div className="flex justify-center">
-              <div className="max-w-xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-36 sm:pt-20 sm:pb-40 md:pb-28 lg:pt-24 lg:pb-28 relative z-10">
+        <div className="flex min-h-[70vh] flex-col md:flex-row items-center justify-between gap-12 lg:gap-16">
+          {/* Left Column: Centered Copy & MagicButtons */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex-1 w-full flex justify-center"
+          >
+            <div className="max-w-xl w-full flex flex-col items-center text-center">
+              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight text-[#352A28] mb-5">
+                Building Creativity
+                <br />
+                with Scalable
+                <br />
+                <span className="text-[#702C43]">Technology</span>
+              </h1>
 
+              <h2 className="mt-1 min-h-[32px] text-base sm:text-xl font-kaushan flex flex-wrap items-center justify-center mb-4">
+                <span>Hi👋, I&apos;m Harsh — A</span>
+                <span className="text-[#702C43] font-bold pl-2">
+                  <Typewriter
+                    options={{
+                      strings: [
+                        "Backend Developer",
+                        "Problem Solver",
+                        "Curious Learner",
+                      ],
+                      autoStart: true,
+                      loop: true,
+                      delay: 70,
+                      deleteSpeed: 40,
+                    }}
+                  />
+                </span>
+              </h2>
 
-                <TextGenerateEffect
-                  className="
-                    text-center
-                    text-4xl md:text-5xl lg:text-6xl
-                    leading-tight
-                    mb-6
-                  "
-                  words="Building Creativity with Scalable Technology" />
+              <p className="text-center text-[#352A28]/80 text-sm sm:text-base md:text-lg font-serif mb-8 max-w-lg leading-relaxed">
+                Building scalable, high-performance web applications with clean
+                backend logic and intuitive UIs.
+              </p>
 
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#projects" className="flex justify-center">
+                  <MagicButton
+                    title="Show my work"
+                    icon={<FaLocationArrow size={13} />}
+                    position="right"
+                  />
+                </a>
 
-                <h2 className="mt-2 h-[28px] sm:h-[32px] text-sm sm:text-xl font-kaushan flex items-center justify-center mb-4 whitespace-nowrap">
-                  Hi👋, I'm Harsh — A
-                  <span className="text-purple font-bold pl-2">
-                    <Typewriter
-                      options={{
-                        strings: [
-                          'Backend Developer',
-                          'Problem Solver',
-                          'Curious Learner',
-                        ],
-                        autoStart: true,
-                        loop: true,
-                        delay: 70,
-                        deleteSpeed: 40,
-                      }}
-                    />
-                  </span>
-                </h2>
-                <p className="text-center text-white/70 text-sm font-serif sm:text-base md:text-lg mb-8 max-w-xl leading-relaxed">
-                  Building scalable, high-performance web applications with clean backend logic and intuitive UIs.
-                </p>
-                <div className="flex flex-col sm:flex-row justify-center items-center gap-5">
-
-                  <a href="#projects" className="flex justify-center sm:w-[200px]">
-                    <MagicButton
-                      title="Show my work"
-                      icon={<FaLocationArrow />}
-                      position="right"
-                    />
-                  </a>
-
-                  <a
-                    href="/Harsh_Pathak_Resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex justify-center sm:w-[200px]"
-                  >
-                    <MagicButton
-                      title="View Resume"
-                      icon={<FaFilePdf className="text-lg" />}
-                      position="left"
-                      otherClasses="border border-white-100/10 !bg-black-200"
-                    />
-                  </a>
-
-                </div>
-
-
+                <a
+                  href="/Harsh_Pathak_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex justify-center"
+                >
+                  <MagicButton
+                    title="View Resume"
+                    icon={<FaFilePdf size={15} className="text-[#C58F91]" />}
+                    position="left"
+                    otherClasses="!bg-[#F4EEE5] !text-[#352A28] hover:!bg-[#E6D5BE]"
+                  />
+                </a>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex-1 flex justify-center md:justify-end">
-            <div className="relative group">
-              <div className="absolute inset-0 rounded-full bg-primary/20 blur-[60px]  group-hover:bg-primary/40 transition-all duration-700" />
+          {/* Right Column: Framed Portrait */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="flex-1 w-full flex justify-center md:justify-end md:pr-10 lg:pr-16"
+          >
+            <div className="relative w-[280px] sm:w-[340px] md:w-[360px]">
+              {/* Background Champagne Architectural Plate */}
+              <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-3/4 h-3/4 bg-[#E6D5BE] border border-[#352A28]/20 rounded-sm -z-10" />
 
-              <img
-                src="/harsh.jpeg"
-                alt="Harsh"
-                className="
-                 relative
-                  w-[400px] h-[400px]
-                  md:w-[400px] md:h-[400px]
-                  rounded-full
-                  border-2 border-primary/30 
-                  shadow-[0_0_50px_rgba(168,85,247,0.2)]
-                  object-fill
-                  transition-transform duration-500 group-hover:scale-105
-                   md:left-[-50px]
-
-                "
-              />
+              {/* Framed Portrait */}
+              <div className="relative border border-[#352A28]/25 bg-[#F4EEE5] p-2.5 sm:p-3 rounded-sm shadow-[6px_6px_0px_0px_#702C43]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#352A28]/15 bg-[#E6D5BE]">
+                  <img
+                    src="/harsh.jpeg"
+                    alt="Harsh"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
-
+          </motion.div>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;

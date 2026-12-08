@@ -1,5 +1,5 @@
 export const navItems = [
-  { name: "Home", link: "#Home" },
+  { name: "Home", link: "#home" },
   { name: "About", link: "#about" },
   { name: "Projects", link: "#projects" },
   { name: "Contact", link: "#contact" },
@@ -69,6 +69,17 @@ export const projects = [
   },
   {
     id: 2,
+    title: "Edunexa",
+    des: "Defend Against Next-Gen Social Engineering,Phising,And Deepfakes Before they Breach Your Digital Timeline.",
+    img: "/Edunexa.jpeg",
+    iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/three.svg", "/fm.svg"],
+    techNames: ["Next.js", "Tailwind", "TypeScript", "Three.js", "Framer"],
+    link: "https://edunexa-edtech.vercel.app",
+    github: "https://github.com/Harsh-Pathak3601/EduNexa"
+  },
+
+  {
+    id: 3,
     title: "Starknet AI",
     des: "Built an autonomous CLI-based multi agent AI system that simulates the full SDLC with slef-correcting code generation.",
     img: "/Stark.png",
@@ -78,7 +89,7 @@ export const projects = [
     github: "https://github.com/Harsh-Pathak3601/Starknet-AI",
   },
   {
-    id: 3,
+    id: 4,
     title: "PayPulse-Employee Payroll Management System",
     des: "PayPulse is a full-stack enterprise payroll system that streamlines employee management, attendance tracking, and automated salary computation with built-in tax compliance.",
     img: "./payroll.png",
@@ -88,14 +99,14 @@ export const projects = [
     github: "https://github.com/Harsh-Pathak3601/PayPulse",
   },
   {
-    id: 4,
-    title: "Reyukando",
-    des: "A premium website recreation with smooth GSAP animations and immersive Three.js 3D effects.",
-    img: "/reyukando.jpg",
-    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/gsap.svg"],
-    techNames: ["Next.js", "Tailwind", "TypeScript", "Three.js", "GSAP"],
-    link: "https://ui.Reyukando.com",
-    github: "https://github.com/Harsh-Pathak3601/Reyukando",
+    id: 5,
+    title: "Dhwani AI – Voice Cloning Detection",
+    des: "Zero-trust real-time voice security platform featuring 16-D acoustic neural MLP anti-spoofing, sub-120ms semantic reasoning, and DPDP-compliant passive sidecar architecture.",
+    img: "/Dhwani.png",
+    iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/groq.svg", "/socket.svg", "/nodejs.svg"],
+    techNames: ["React.js", "Tailwind", "TypeScript", "Groq", "Socket.IO", "Nodejs"],
+    link: "https://dhwani-ai-final.vercel.app",
+    github: "https://github.com/Harsh-Pathak3601/Dhwani-AI",
   },
 ];
 
@@ -177,14 +188,14 @@ export const workExperience = [
     id: 2,
     title: "Mobile App Dev - JSM Tech",
     desc: "Designed and developed mobile app for both iOS & Android platforms using React Native.",
-    className: "md:col-span-2", // change to md:col-span-2
+    className: "md:col-span-2",
     thumbnail: "/exp2.svg",
   },
   {
     id: 3,
     title: "Freelance App Dev Project",
     desc: "Led the dev of a mobile app for a client, from initial concept to deployment on app stores.",
-    className: "md:col-span-2", // change to md:col-span-2
+    className: "md:col-span-2",
     thumbnail: "/exp3.svg",
   },
   {

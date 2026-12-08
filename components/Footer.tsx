@@ -1,127 +1,140 @@
 "use client";
+
 import React from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Github, Linkedin, ArrowUpRight, Instagram, Mail } from "lucide-react";
+import { FaGithub, FaLinkedinIn, FaInstagram, FaEnvelope } from "react-icons/fa6";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
+export const Footer = () => {
   const navLinks = [
-    { name: "Home", href: "#Home" },
+    { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact"  },
+    { name: "Contact", href: "#contact" },
+  ];
+
+  const socials = [
+    { name: "GitHub", icon: FaGithub, href: "https://github.com/Harsh-Pathak3601" },
+    {
+      name: "LinkedIn",
+      icon: FaLinkedinIn,
+      href: "https://linkedin.com/in/harsh-pathak-199503370",
+    },
+    { name: "Email", icon: FaEnvelope, href: "mailto:pathakharsh3601@gmail.com" },
+    {
+      name: "Instagram",
+      icon: FaInstagram,
+      href: "https://instagram.com/harsh._.pathak1905",
+    },
   ];
 
   return (
-    <footer className="w-full py-14 mt-20 relative  overflow-hidden bg-background">
-      
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-
-     
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:grid md:grid-cols-3 gap-10 md:gap-12 items-center">
-          
-          {/* Section 1: Logo & Tagline */}
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <Link href="#Home" className="group flex items-center gap-3 outline-none">
-              <div className="relative">
-                <div className="absolute -inset-1 bg-primary/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative flex items-center justify-center w-10 h-10 border border-border rounded-xl bg-secondary/20 backdrop-blur-sm group-hover:border-primary transition-colors duration-300">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-6 h-6 text-foreground group-hover:text-primary transition-colors duration-300">
-                    <motion.path
-                      initial={{ pathLength: 0 }}
-                      whileInView={{ pathLength: 1 }}
-                      transition={{ duration: 1, ease: "easeInOut" }}
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      d="M7 4V20"
-                    />
-                    <motion.path
-                      initial={{ pathLength: 0 }}
-                      whileInView={{ pathLength: 1 }}
-                      transition={{ duration: 1, delay: 0.2, ease: "easeInOut" }}
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      d="M17 4V20"
-                    />
-                    <motion.path
-                      initial={{ pathLength: 0 }}
-                      whileInView={{ pathLength: 1 }}
-                      transition={{ duration: 0.8, delay: 0.4, ease: "easeInOut" }}
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      d="M7 12H12M17 12H15"
-                      className="stroke-primary"
-                    />
-                  </svg>
-                </div>
+    <footer className="w-full bg-[#352A28] text-[#F4EEE5] border-t-2 border-[#702C43] pt-14 pb-6 px-4 sm:px-6 lg:px-10 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        {/* Symmetrical 3-Column Top Bar */}
+        <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-8 pb-10 border-b border-[#F4EEE5]/15">
+          {/* Left: Monogram + Name + Tagline */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <Link href="#home" className="group inline-flex items-center gap-3">
+              <div className="w-8 h-8 border border-[#F4EEE5]/25 rounded-sm bg-[#702C43]/30 flex items-center justify-center group-hover:border-[#C58F91] transition-colors">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  className="w-4 h-4 text-[#F4EEE5]"
+                >
+                  <path strokeWidth="2.4" strokeLinecap="round" d="M7 4V20M17 4V20" />
+                  <path
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    d="M7 12H12M17 12H15"
+                    className="stroke-[#C58F91]"
+                  />
+                </svg>
               </div>
-              <div className="flex flex-col">
-                <span className="text-foreground font-bold tracking-[0.25em] text-xl leading-none transition-all duration-300 group-hover:tracking-[0.35em]">
-                  HARSH
-                </span>
-                <div className="flex items-center gap-1 mt-1">
-                  <div className="h-[1px] w-full bg-gradient-to-r from-primary to-transparent" />
-                  <div className="h-1 w-1 rounded-full bg-primary animate-pulse shadow-[0_0_8px_hsl(var(--primary))]" />
-                </div>
-              </div>
+              <span className="font-serif font-bold text-2xl tracking-[0.22em] uppercase text-[#F4EEE5] group-hover:text-[#C58F91] transition-colors">
+                HARSH
+              </span>
             </Link>
-            
-            <p className="text-sm italic text-muted-foreground font-serif tracking-wide max-w-[250px] text-center md:text-left">
-               Turning lines of code into <span className="text-primary/80">exceptional</span> digital experiences.
+            <p className="font-serif italic text-sm sm:text-base text-[#E6D5BE]/75 mt-2">
+              Engineering resilient systems with architectural clarity.
             </p>
           </div>
 
-          {/* Section 2: Social Links */}
-          <div className="flex justify-center items-center gap-4 order-3 md:order-2">
-            {[
-              { icon: Github, href: "https://github.com/Harsh-Pathak3601" },
-              { icon: Linkedin, href: "https://linkedin.com/in/harsh-pathak-199503370" },
-              { icon: Mail, href: "mailto:harshpathak3601@gmail.com" },
-              { icon: Instagram, href: "https://instagram.com/harsh._.pathak1905" },
-            ].map((social, i) => (
+          {/* Center: Tactile Socials */}
+          <div className="flex items-center justify-center gap-3">
+            {socials.map((social) => (
               <a
-                key={i}
+                key={social.name}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-3 rounded-xl bg-secondary/20 border border-border text-muted-foreground/60 hover:text-primary hover:border-primary/30 transition-all duration-300"
+                aria-label={social.name}
+                className="p-3 border border-[#F4EEE5]/20 bg-[#F4EEE5]/[0.03] hover:border-[#C58F91] hover:bg-[#702C43] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_0px_#C58F91] text-[#F4EEE5] rounded-sm transition-all duration-200"
               >
-                <social.icon size={18} className="group-hover:scale-110 transition-transform" />
+                <social.icon size={16} />
               </a>
             ))}
           </div>
 
-          {/* Section 3: Navigation */}
-          <nav className="flex flex-row justify-center md:justify-end items-center gap-x-6 gap-y-4 flex-wrap order-2 md:order-3">
+          {/* Right: Nav */}
+          <nav className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2">
             {navLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                className="group flex items-center gap-1 text-[11px] font-bold text-muted-foreground/60 hover:text-primary transition-colors uppercase tracking-[0.2em] whitespace-nowrap"
+              <a
+                key={link.name}
+                href={link.href}
+                className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E6D5BE]/80 hover:text-[#C58F91] transition-colors"
               >
                 {link.name}
-                <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-all -translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             ))}
           </nav>
         </div>
 
-        {/* Copyright Bar & Location */}
-        <div className="mt-14 pt-8 border-t border-border flex flex-col items-center gap-3">
-          <p className="text-sm font-serif tracking-tight font-bold text-foreground text-center whitespace-nowrap">
-            © {currentYear} Portfolio. Made with ❤️ by <span className="text-primary">Harsh Pathak</span>
-          </p>
-          
-          <div className="flex items-center gap-2 opacity-40 group hover:opacity-100 transition-opacity">
-            <span className="h-[1px] w-4 bg-primary" />
-            <p className="text-[10px] font-serif uppercase tracking-[0.4em] font-bold text-foreground whitespace-nowrap">
-              Mumbai • Maharashtra • India
-            </p>
-            <span className="h-[1px] w-4 bg-primary" />
-          </div>
+        {/* Full-Width Monumental Halftone Dot-Matrix Display (HARSH) */}
+        <div className="w-full pt-8 pb-2 select-none">
+          <svg
+            viewBox="0 0 1200 210"
+            className="w-full h-auto"
+            role="img"
+            aria-label="HARSH"
+          >
+            <defs>
+              <linearGradient id="halftone-warm-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#F4EEE5" />
+                <stop offset="55%" stopColor="#E6D5BE" />
+                <stop offset="100%" stopColor="#C58F91" />
+              </linearGradient>
+              <pattern
+                id="halftone-dot-grid"
+                width="9"
+                height="9"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="4.5" cy="4.5" r="3.1" fill="url(#halftone-warm-grad)" />
+              </pattern>
+              <mask id="halftone-name-mask">
+                <text
+                  x="50%"
+                  y="175"
+                  textAnchor="middle"
+                  fill="white"
+                  fontFamily="Inter, Arial Black, sans-serif"
+                  fontWeight="900"
+                  fontSize="205"
+                  letterSpacing="36"
+                >
+                  HARSH
+                </text>
+              </mask>
+            </defs>
+            <rect
+              width="1200"
+              height="210"
+              fill="url(#halftone-dot-grid)"
+              mask="url(#halftone-name-mask)"
+              opacity="0.95"
+            />
+          </svg>
         </div>
       </div>
     </footer>

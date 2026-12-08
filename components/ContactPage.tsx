@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type FormData = {
@@ -11,7 +11,7 @@ type FormData = {
   message: string;
 };
 
-const ContactPage = () => {
+export const ContactPage = () => {
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -30,7 +30,9 @@ const ContactPage = () => {
     }
   }, [success]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -56,84 +58,151 @@ const ContactPage = () => {
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error("EmailJS Error:", error);
-      alert("Failed to send message. Please try again.");
+      alert(
+        "Failed to send message. Please try again or email directly at pathakharsh3601@gmail.com"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="w-full py-20 bg-background relative overflow-hidden border-t border-border/30" id="contact">
-      
-      
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
-
-     
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10 flex flex-col items-center">
-        
-        <div className="mb-12 text-center px-4">
-          <h1 className="heading font-serif text-foreground">
-            Let's <span className="text-primary">Connect</span>
+    <section
+      id="contact"
+      className="w-full bg-[#F4EEE5] text-[#352A28] py-14 sm:py-20 px-4 sm:px-6 lg:px-10 border-b border-[#352A28]/20"
+    >
+      <div className="max-w-5xl mx-auto">
+        {/* Section Header */}
+        <div className="mb-10 text-center px-4">
+          <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl text-center tracking-tight leading-tight font-serif text-[#352A28]">
+            Let&apos;s <span className="text-[#702C43]">Connect</span>
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base md:text-lg lg:text-xl md:tracking-wider text-muted-foreground font-kaushan max-w-2xl mx-auto">
+          <p className="mt-2.5 text-base md:text-lg text-[#352A28]/75 font-kaushan max-w-2xl mx-auto">
             Open to opportunities, collaborations, and meaningful conversations.
           </p>
         </div>
 
-        <div className="w-full max-w-5xl backdrop-blur-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-border bg-card/30">
-          
-          {/* Left Side: Information */}
-<div className="w-full md:w-[42%] p-8 lg:p-12 border-b md:border-b-0 md:border-r border-border flex flex-col justify-start bg-secondary/10">
-            <div className="space-y-8 sm:space-y-10">
-              <Info icon={<Mail size={22} />} label="Email" value="pathakharsh3601@gmail.com" />
-              <Info icon={<MapPin size={22} />} label="Location" value="Mumbai, India" />
-              <Info icon={<Phone size={22} />} label="Phone" value="+91 9867023601" />
+        {/* Architectural Print Correspondence Card */}
+        <div className="grid grid-cols-1 md:grid-cols-12 border border-[#352A28]/25 bg-[#F4EEE5] rounded-sm shadow-[6px_6px_0px_0px_#352A28] overflow-hidden">
+          {/* Left Column: Direct Details */}
+          <div className="md:col-span-5 bg-[#E6D5BE]/55 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-[#352A28]/20 flex flex-col justify-between">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#702C43] font-semibold block mb-5">
+                STUDIO COORDINATES
+              </span>
+
+              <div className="space-y-5">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#B8755A] block mb-1">
+                    Electronic Mail
+                  </span>
+                  <a
+                    href="mailto:pathakharsh3601@gmail.com"
+                    className="font-serif text-xl sm:text-2xl font-semibold text-[#352A28] hover:text-[#702C43] transition-colors break-words"
+                  >
+                    pathakharsh3601@gmail.com
+                  </a>
+                </div>
+
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#B8755A] block mb-1">
+                    Telephone
+                  </span>
+                  <a
+                    href="tel:+919867023601"
+                    className="font-serif text-xl sm:text-2xl font-semibold text-[#352A28] hover:text-[#702C43] transition-colors tabular-nums"
+                  >
+                    +91 98670 23601
+                  </a>
+                </div>
+
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#B8755A] block mb-1">
+                    Location
+                  </span>
+                  <p className="font-serif text-xl sm:text-2xl font-semibold text-[#352A28]">
+                    Mumbai, Maharashtra, India
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-4 border-t border-[#352A28]/15 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-[#352A28]/70">
+              <span>Response Time</span>
+              <span className="text-[#702C43] font-semibold">&lt; 24 Hours</span>
             </div>
           </div>
-          
 
-          {/* Right Side: Form */}
-          <div className="w-full md:w-[58%] p-8 lg:p-12">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <Input label="Name" name="name" type="text" placeholder="Your Name" value={formData.name} onChange={handleChange} />
-              <Input label="Email Address" name="email" type="email" placeholder="email@example.com" value={formData.email} onChange={handleChange} />
-              
-              <div className="space-y-2">
-                <label className="text-xs font-semibold text-muted-foreground uppercase ml-1 tracking-widest">Message</label>
+          {/* Right Column: Form */}
+          <div className="md:col-span-7 p-6 sm:p-8 bg-[#F4EEE5]">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#352A28]/80 block mb-1.5">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your Name"
+                    required
+                    className="w-full bg-[#E6D5BE]/30 border border-[#352A28]/25 focus:border-[#702C43] rounded-sm px-3.5 py-2.5 font-sans text-sm text-[#352A28] placeholder-[#352A28]/40 outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#352A28]/80 block mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="email@example.com"
+                    required
+                    className="w-full bg-[#E6D5BE]/30 border border-[#352A28]/25 focus:border-[#702C43] rounded-sm px-3.5 py-2.5 font-sans text-sm text-[#352A28] placeholder-[#352A28]/40 outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#352A28]/80 block mb-1.5">
+                  Message
+                </label>
                 <textarea
                   name="message"
-                  rows={5}
+                  rows={4}
                   value={formData.message}
-                  placeholder="What would you like to discuss?"
-                  className="w-full bg-secondary/20 border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground/30 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all resize-none"
                   onChange={handleChange}
+                  placeholder="What would you like to discuss?"
                   required
+                  className="w-full bg-[#E6D5BE]/30 border border-[#352A28]/25 focus:border-[#702C43] rounded-sm px-3.5 py-2.5 font-sans text-sm text-[#352A28] placeholder-[#352A28]/40 outline-none transition-colors resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full group bg-primary rounded-2xl py-4 font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all active:scale-[0.98] disabled:opacity-50 hover:opacity-90"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3 bg-[#352A28] hover:bg-[#702C43] text-[#F4EEE5] font-mono text-xs font-medium uppercase tracking-[0.16em] chamfer-btn transition-colors duration-200 disabled:opacity-50"
               >
-                <div className="flex items-center justify-center gap-3">
-                  <span className="tracking-wider">{loading ? "Sending..." : "Send Message"}</span>
-                  {!loading && <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
-                </div>
+                <span>{loading ? "Sending..." : "Send Message"}</span>
+                <Send size={14} />
               </button>
 
               <AnimatePresence>
                 {success && (
-                  <motion.p 
-                    initial={{ opacity: 0, y: 10 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    exit={{ opacity: 0, y: -10 }}
-                    className="text-emerald-400 text-sm text-center mt-4 font-medium"
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="p-3 bg-[#E6D5BE] border border-[#702C43] text-[#352A28] font-mono text-xs uppercase tracking-wider rounded-sm"
                   >
-                    Message sent successfully!
-                  </motion.p>
+                    ✓ Message sent successfully!
+                  </motion.div>
                 )}
               </AnimatePresence>
             </form>
@@ -143,33 +212,5 @@ const ContactPage = () => {
     </section>
   );
 };
-
-/* Internal Components (Info & Input as provided) */
-const Info = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
-  <div className="flex items-center gap-4 sm:gap-5 group">
-    <div className="p-3.5 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all shrink-0 border border-primary/20">
-      {icon}
-    </div>
-    <div className="min-w-0 flex-1">
-      <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground/50 font-bold mb-1">
-        {label}
-      </p>
-      <p className="text-foreground font-medium leading-relaxed whitespace-nowrap text-[min(3.2vw,16px)] sm:text-base">
-        {value}
-      </p>
-    </div>
-  </div>
-);
-
-const Input = ({ label, ...props }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) => (
-  <div className="space-y-2">
-    <label className="text-xs font-semibold text-muted-foreground uppercase ml-1 tracking-widest">{label}</label>
-    <input
-      {...props}
-      className="w-full h-[54px] bg-secondary/20 border border-border rounded-2xl px-5 py-3 text-foreground placeholder:text-muted-foreground/30 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
-      required
-    />
-  </div>
-);
 
 export default ContactPage;

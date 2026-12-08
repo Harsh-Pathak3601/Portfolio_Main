@@ -9,112 +9,89 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  background-color: #F4EEE5;
+  color: #352A28;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@layer base {
-  :root {
-    --background: 260 30% 99%;
-    --foreground: 260 50% 3%;
+:root {
+  --ivory: #F4EEE5;
+  --champagne: #E6D5BE;
+  --espresso: #352A28;
+  --burgundy: #702C43;
+  --rose: #C58F91;
+  --clay: #B8755A;
 
-    --card: 0 0% 100%;
-    --card-foreground: 260 50% 3%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 260 50% 3%;
-
-    /* Primary: Royal Purple */
-    --primary: 270 80% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 260 20% 96%;
-    --secondary-foreground: 260 50% 10%;
-
-    --muted: 260 10% 94%;
-    --muted-foreground: 260 10% 40%;
-
-    --accent: 270 80% 55%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 260 20% 90%;
-    --input: 260 20% 90%;
-    --ring: 270 80% 55%;
-
-    --radius: 0.75rem;
-  }
-
-  .dark {
-    --background: 265 45% 2%;
-    --foreground: 270 15% 98%;
-
-    --card: 265 45% 4%;
-    --card-foreground: 270 15% 98%;
-
-    --popover: 265 45% 2%;
-    --popover-foreground: 270 15% 98%;
-
-    /* Primary: Electric Violet/Purple */
-    --primary: 272 90% 65%;
-    --primary-foreground: 265 45% 2%;
-
-    --secondary: 265 30% 12%;
-    --secondary-foreground: 270 15% 98%;
-
-    --muted: 265 30% 12%;
-    --muted-foreground: 270 10% 65%;
-
-    --accent: 265 30% 15%;
-    --accent-foreground: 270 15% 98%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 270 15% 98%;
-
-    --border: 265 30% 18%;
-    --input: 265 30% 18%;
-    --ring: 272 90% 65%;
-
-    /* Vivid Chart Palette */
-    --chart-1: 272 90% 65%;
-    --chart-2: 190 90% 50%;
-    --chart-3: 320 80% 60%;
-    --chart-4: 45 90% 60%;
-    --chart-5: 160 80% 50%;
-  }
+  --background: 35 45% 93%;
+  --foreground: 9 14% 18%;
+  --card: 35 45% 93%;
+  --card-foreground: 9 14% 18%;
+  --popover: 35 45% 93%;
+  --popover-foreground: 9 14% 18%;
+  --primary: 340 44% 31%;
+  --primary-foreground: 35 45% 93%;
+  --secondary: 35 45% 82%;
+  --secondary-foreground: 9 14% 18%;
+  --muted: 17 40% 54%;
+  --muted-foreground: 9 14% 35%;
+  --accent: 358 31% 67%;
+  --accent-foreground: 9 14% 18%;
+  --border: 9 14% 18%;
+  --input: 9 14% 18%;
+  --ring: 340 44% 31%;
+  --radius: 0.125rem;
 }
 
 @layer base {
   * {
-    @apply border-border !scroll-smooth;
+    @apply !scroll-smooth;
+    border-color: rgba(53, 42, 40, 0.18);
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    background-color: #F4EEE5;
+    color: #352A28;
+    -webkit-font-smoothing: antialiased;
   }
 
   button {
-    @apply active:scale-95 transition-transform duration-200 outline-none;
+    @apply transition-all duration-200 outline-none;
   }
 }
 
 @layer utilities {
-  .heading {
-    @apply font-bold text-4xl md:text-5xl lg:text-6xl text-center tracking-tight leading-tight;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  
-  .black-gradient {
-    background: linear-gradient(135deg, #080112 0%, #03000a 100%);
+  .chamfer-btn {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   }
 
- 
-  .glass-card {
-    @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] shadow-2xl;
+  .chamfer-card {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
   }
 
- 
-  .purple-glow {
-    box-shadow: 0 0 40px -10px hsla(272, 90%, 65%, 0.3);
+  .bookmark-ribbon {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  }
+
+  .editorial-card {
+    border: 1px solid rgba(53, 42, 40, 0.18);
+    border-radius: 2px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .editorial-card:hover {
+    transform: translateY(-6px);
+    border-color: #702C43;
+    box-shadow: 6px 6px 0px 0px #702C43;
+  }
+
+  /* Subtle architectural paper rule background */
+  .architectural-grid {
+    background-image: linear-gradient(to right, rgba(53, 42, 40, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(53, 42, 40, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }

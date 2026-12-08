@@ -1,18 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaLocationArrow, FaGithub, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
-import { LayoutGrid, Layers, ArrowUpRight, GitFork, Star } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, LayoutGrid, Layers } from "lucide-react";
+import { FaGithub, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { projects } from "@/data";
 
-const RecentProjects = () => {
+export const RecentProjects = () => {
   const [viewMode, setViewMode] = useState<"stack" | "grid">("stack");
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  // Lightweight swipe handling without polling physics
   const [touchStart, setTouchStart] = useState<number | null>(null);
+
+  const handleNext = () => setCurrentIndex((prev) => (prev + 1) % projects.length);
+  const handlePrev = () =>
+    setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
@@ -22,108 +24,166 @@ const RecentProjects = () => {
     if (touchStart === null) return;
     const touchEnd = e.changedTouches[0].clientX;
     const distance = touchStart - touchEnd;
-
-    // Minimum swipe distance
     if (distance > 50) handleNext();
     else if (distance < -50) handlePrev();
-
     setTouchStart(null);
   };
 
-  const handleNext = () => setCurrentIndex((prev) => (prev + 1) % projects.length);
-  const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  const ProjectCard = ({ item, index }: { item: any; index: number }) => {
+    const num = String(index + 1).padStart(2, "0");
 
-  const ProjectCard = ({ item }: { item: any }) => (
-    <div
-      className="relative flex flex-col rounded-[2rem] overflow-hidden border border-white/[0.08] hover:border-purple-500 hover:shadow-[0_0_40px_rgba(168,85,247,0.3)] transition-all duration-500 bg-[#10131e] group shadow-2xl w-full max-w-[500px]"
-    >
-      <div className="relative aspect-[16/9] overflow-hidden m-3 rounded-[1.5rem]">
-        <img
-          src={item.img}
-          alt={item.title}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-        />
-      </div>
-
-      <div className="px-6 pb-6 pt-1 flex flex-col items-center text-center">
-        <div className="flex items-center justify-between w-full mb-3">
-          {viewMode === "stack" && (
-            <button onClick={(e) => { e.stopPropagation(); handlePrev(); }} className="md:hidden p-2 text-primary active:scale-75 transition-transform">
-              <FaChevronLeft size={18} />
-            </button>
-          )}
-
-          <h2 className="text-xl md:text-2xl font-bold text-white group-hover:text-purple-400 transition-colors duration-500 tracking-tight flex-1">
-            {item.title}
-          </h2>
-
-          {viewMode === "stack" && (
-            <button onClick={(e) => { e.stopPropagation(); handleNext(); }} className="md:hidden p-2 text-primary active:scale-75 transition-transform">
-              <FaChevronRight size={18} />
-            </button>
-          )}
-        </div>
-
-        <p className="text-muted-foreground text-xs md:text-sm leading-relaxed mb-5 line-clamp-3 h-[60px]">
-          {item.des}
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-2 mb-6 h-[64px] overflow-hidden">
-          {item.iconLists.map((icon: string, i: number) => (
-            <div key={i} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 h-fit w-max">
-              <img src={icon} alt="tech" loading="lazy" className="w-3.5 h-3.5 opacity-80" />
-              <span className="text-[10px] font-medium text-primary uppercase tracking-wider">
-                {item.techNames ? item.techNames[i] : "Tech"}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="w-full flex items-center justify-between pt-4 border-t border-white/5">
-          <div className="flex items-center gap-3 text-muted-foreground/60">
-            <div className="flex items-center gap-1 text-[11px]"><Star size={14} className="text-yellow-500/50" /> 0</div>
-            <div className="flex items-center gap-1 text-[11px]"><GitFork size={14} /> 0</div>
+    return (
+      <article className="group relative flex flex-col justify-between bg-[#352A28] border border-[#F4EEE5]/20 rounded-sm p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#702C43] hover:shadow-[6px_6px_0px_0px_#702C43] w-full">
+        <div>
+          {/* Top Index */}
+          <div className="flex items-start justify-between gap-4 mb-5">
+            <span className="font-serif italic text-4xl sm:text-5xl font-semibold text-[#C58F91] leading-none tabular-nums">
+              {num}
+            </span>
           </div>
-          <div className="flex items-center gap-2">
-            <Link href={item.github || "#"} target="_blank" className="p-2.5 rounded-full bg-white/5 text-white/40 hover:text-white transition-all border border-white/5">
-              <FaGithub size={18} />
+
+          {/* Project Preview Frame */}
+          <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#F4EEE5]/15 bg-[#E6D5BE]/10 rounded-sm mb-6">
+            <img
+              src={item.img}
+              alt={item.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+
+          {/* Title with Mobile Inline Chevrons */}
+          <div className="flex items-center justify-between gap-2 w-full mb-3">
+            {viewMode === "stack" && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePrev();
+                }}
+                className="sm:hidden p-1.5 text-[#C58F91] active:scale-75 transition-transform shrink-0"
+                aria-label="Previous project"
+              >
+                <FaChevronLeft size={18} />
+              </button>
+            )}
+
+            <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#F4EEE5] group-hover:text-[#C58F91] transition-colors tracking-tight flex-1 text-center sm:text-left">
+              {item.title}
+            </h3>
+
+            {viewMode === "stack" && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleNext();
+                }}
+                className="sm:hidden p-1.5 text-[#C58F91] active:scale-75 transition-transform shrink-0"
+                aria-label="Next project"
+              >
+                <FaChevronRight size={18} />
+              </button>
+            )}
+          </div>
+
+          <p className="font-sans text-sm text-[#E6D5BE]/80 leading-relaxed mb-6 line-clamp-3">
+            {item.des}
+          </p>
+        </div>
+
+        <div>
+          {/* Tech Stack Tags with Icons */}
+          <div className="flex flex-wrap gap-2 mb-6">
+            {item.iconLists?.map((icon: string, i: number) => (
+              <div
+                key={i}
+                className="flex items-center gap-1.5 px-3 py-1 bg-[#F4EEE5]/5 border border-[#F4EEE5]/15 rounded-sm"
+              >
+                <img
+                  src={icon}
+                  alt={item.techNames ? item.techNames[i] : "tech"}
+                  loading="lazy"
+                  className="w-3.5 h-3.5 object-contain"
+                />
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#E6D5BE]">
+                  {item.techNames ? item.techNames[i] : "Tech"}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Action Row */}
+          <div className="pt-5 border-t border-[#F4EEE5]/15 flex items-center justify-between gap-4">
+            <Link
+              href={item.github || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#E6D5BE]/80 hover:text-[#C58F91] transition-colors"
+            >
+              <FaGithub size={15} />
+              <span>Source</span>
             </Link>
-            <Link href={item.link} target="_blank" className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold hover:bg-opacity-90 transition-all shadow-lg active:scale-95">
-              Live Demo <FaLocationArrow size={12} />
+
+            <Link
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#702C43] hover:bg-[#C58F91] text-[#F4EEE5] hover:text-[#352A28] font-mono text-xs font-medium uppercase tracking-[0.12em] chamfer-btn transition-colors duration-200"
+            >
+              <span>Live Platform</span>
+              <ArrowUpRight size={14} />
             </Link>
           </div>
         </div>
-      </div>
-    </div>
-  );
+      </article>
+    );
+  };
 
   return (
     <section
-      className="w-full py-20 relative min-h-screen flex flex-col items-center justify-start overflow-x-hidden"
       id="projects"
-      style={{ background: `radial-gradient(circle at 50% -10%, #1a0b2e 0%, #050505 60%, #000000 100%)` }}
+      className="w-full bg-[#352A28] text-[#F4EEE5] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-b border-[#352A28]"
     >
-      <div className="max-w-7xl mx-auto px-6 relative z-10 w-full flex flex-col items-center text-center mb-10">
-        <h1 className="text-white mb-3 font-serif text-3xl md:text-5xl font-bold">
-          Project <span className="text-primary">Vault</span>
-        </h1>
-        <p className="text-muted-foreground font-kaushan text-base md:text-lg max-w-xl">
-          A showcase of my recent work and technical experiments.
-        </p>
+      <div className="max-w-7xl mx-auto">
+        {/* Centered Header + Stack/Grid Switcher */}
+        <div className="mb-12 text-center px-4 flex flex-col items-center">
+          <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl text-center tracking-tight leading-tight font-serif text-[#F4EEE5]">
+            Project <span className="text-[#C58F91]">Vault</span>
+          </h1>
+          <p className="mt-3 text-base md:text-lg text-[#E6D5BE]/80 font-kaushan max-w-2xl mx-auto">
+            A showcase of my recent work and technical experiments.
+          </p>
 
-        <div className="flex bg-white/5 p-1 rounded-2xl border border-white/10 backdrop-blur-md mt-8 shadow-xl">
-          <button onClick={() => setViewMode("stack")} className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold transition-all ${viewMode === "stack" ? "bg-primary text-white shadow-lg" : "text-white/40 hover:text-white"}`}>
-            <Layers size={14} /> Stack
-          </button>
-          <button onClick={() => setViewMode("grid")} className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold transition-all ${viewMode === "grid" ? "bg-primary text-white shadow-lg" : "text-white/40 hover:text-white"}`}>
-            <LayoutGrid size={14} /> Grid
-          </button>
+          {/* Stack / Grid Toggle */}
+          <div className="inline-flex items-center p-1 mt-7 bg-[#F4EEE5]/5 border border-[#F4EEE5]/20 rounded-sm">
+            <button
+              type="button"
+              onClick={() => setViewMode("stack")}
+              className={`inline-flex items-center gap-2 px-5 py-2 font-mono text-xs uppercase tracking-[0.12em] rounded-sm transition-colors ${viewMode === "stack"
+                ? "bg-[#702C43] text-[#F4EEE5]"
+                : "text-[#E6D5BE]/70 hover:text-[#F4EEE5]"
+                }`}
+            >
+              <Layers size={14} />
+              <span>Stack</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`inline-flex items-center gap-2 px-5 py-2 font-mono text-xs uppercase tracking-[0.12em] rounded-sm transition-colors ${viewMode === "grid"
+                ? "bg-[#702C43] text-[#F4EEE5]"
+                : "text-[#E6D5BE]/70 hover:text-[#F4EEE5]"
+                }`}
+            >
+              <LayoutGrid size={14} />
+              <span>Grid</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div className="relative w-full max-w-7xl px-4 flex justify-center items-center flex-1">
+        {/* Stack View vs Grid View */}
         <AnimatePresence mode="wait">
           {viewMode === "stack" ? (
             <motion.div
@@ -131,109 +191,94 @@ const RecentProjects = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="relative w-full h-[600px] flex items-center justify-center"
+              transition={{ duration: 0.25 }}
+              className="flex flex-col items-center"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
-              <div className="absolute inset-0 hidden md:flex items-center justify-between z-50 pointer-events-none md:px-10 lg:px-20">
-                <button onClick={handlePrev} className="group p-4 rounded-full bg-white/5 border border-white/10 hover:border-primary/50 transition-all pointer-events-auto backdrop-blur-sm">
-                  <FaChevronLeft size={24} className="text-white group-hover:text-primary transition-colors" />
+              {/* Side Chevrons + Stacked Card */}
+              <div className="relative w-full max-w-4xl flex items-center justify-center gap-2 sm:gap-5 md:gap-8">
+                {/* Left Chevron */}
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  className="hidden sm:inline-flex shrink-0 p-3 md:p-4 border border-[#F4EEE5]/25 hover:border-[#702C43] hover:bg-[#702C43] text-[#F4EEE5] rounded-sm transition-colors"
+                  aria-label="Previous project"
+                >
+                  <FaChevronLeft size={18} />
                 </button>
-                <button onClick={handleNext} className="group p-4 rounded-full bg-white/5 border border-white/10 hover:border-primary/50 transition-all pointer-events-auto backdrop-blur-sm">
-                  <FaChevronRight size={24} className="text-white group-hover:text-primary transition-colors" />
+
+                {/* Active Card */}
+                <div className="w-full max-w-xl">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={projects[currentIndex].id}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -24 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <ProjectCard item={projects[currentIndex]} index={currentIndex} />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Right Chevron */}
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="hidden sm:inline-flex shrink-0 p-3 md:p-4 border border-[#F4EEE5]/25 hover:border-[#702C43] hover:bg-[#702C43] text-[#F4EEE5] rounded-sm transition-colors"
+                  aria-label="Next project"
+                >
+                  <FaChevronRight size={18} />
                 </button>
               </div>
 
-              <div className="relative w-full flex flex-col items-center justify-center perspective-1000">
-                <div
-                  className="relative w-full flex items-center justify-center h-[520px]"
-                  onTouchStart={handleTouchStart}
-                  onTouchEnd={handleTouchEnd}
-                >
-                  {projects.map((item, index) => {
-                    const isCenter = index === currentIndex;
-                    const isNext = index === (currentIndex + 1) % projects.length;
-                    const isPrev = index === (currentIndex - 1 + projects.length) % projects.length;
-
-                    if (!isCenter && !isNext && !isPrev) return null;
-                    let transformStyle = '';
-                    let opacityStyle = 0;
-                    let zIndexStyle = 10;
-
-                    if (isCenter) {
-                      transformStyle = 'translateX(0px) scale(1) rotateY(0deg)';
-                      opacityStyle = 1;
-                      zIndexStyle = 30;
-                    } else if (isNext) {
-                      transformStyle = 'translateX(120px) scale(0.85) rotateY(-10deg)';
-                      opacityStyle = 0.4;
-                      zIndexStyle = 10;
-                    } else if (isPrev) {
-                      transformStyle = 'translateX(-120px) scale(0.85) rotateY(10deg)';
-                      opacityStyle = 0.4;
-                      zIndexStyle = 10;
-                    }
-
+              {/* Pagination Indicator Dots & View Full Archive */}
+              <div className="mt-8 flex flex-col items-center gap-6">
+                <div className="flex items-center gap-2.5" role="tablist" aria-label="Project slides">
+                  {projects.map((p, idx) => {
+                    const isActive = idx === currentIndex;
                     return (
-                      <div
-                        key={item.id}
-                        className={`absolute w-full max-w-[400px] transition-all duration-500 ease-out ${isCenter ? 'cursor-grab active:cursor-grabbing hover:scale-[1.02]' : 'cursor-pointer'}`}
-                        onClick={() => {
-                          if (isNext) handleNext();
-                          else if (isPrev) handlePrev();
-                        }}
-                        style={{
-                          transform: transformStyle,
-                          opacity: opacityStyle,
-                          zIndex: zIndexStyle,
-                          willChange: "transform, opacity"
-                        }}
-                      >
-                        <ProjectCard item={item} />
-                      </div>
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setCurrentIndex(idx)}
+                        aria-label={`View project ${idx + 1}: ${p.title}`}
+                        className={`h-2 rounded-full transition-all duration-300 ${isActive
+                          ? "w-8 bg-[#C58F91]"
+                          : "w-2.5 bg-[#F4EEE5]/25 hover:bg-[#F4EEE5]/50"
+                          }`}
+                      />
                     );
                   })}
                 </div>
 
-                <div className="flex gap-2.5 items-center justify-center mt-8">
-                  {projects.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentIndex(idx)}
-                      className={`group relative flex items-center justify-center transition-all duration-500 ${currentIndex === idx ? "w-10" : "w-3"
-                        }`}
-                    >
-                      <div
-                        className={`h-2 rounded-full transition-all duration-500 ${currentIndex === idx
-                          ? "w-full bg-primary shadow-[0_0_15px_rgba(168,85,247,0.6)]"
-                          : "bg-white/20 w-full group-hover:bg-white/40"
-                          }`}
-                      />
-                    </button>
-                  ))}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#F4EEE5]/25 hover:border-[#702C43] bg-[#F4EEE5]/5 hover:bg-[#702C43] text-[#F4EEE5] font-sans text-sm font-medium rounded-full transition-all duration-200"
+                >
+                  <span>View Full Archive</span>
+                  <ArrowUpRight size={15} className="text-[#C58F91]" />
+                </button>
               </div>
             </motion.div>
           ) : (
             <motion.div
               key="grid"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10 w-full max-w-5xl py-10 mx-auto"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
             >
-              {projects.map((item) => (
-                <div key={item.id} className="flex justify-center w-full">
-                  <ProjectCard item={item} />
-                </div>
+              {projects.map((item, index) => (
+                <ProjectCard key={item.id} item={item} index={index} />
               ))}
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      <div className="mt-20 pb-10">
-        <Link href="https://github.com/Harsh-Pathak3601?tab=repositories" target="_blank" className="group flex items-center gap-2 px-8 py-3.5 rounded-full bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-500">
-          <span className="text-white/80 text-sm font-semibold">View Full Archive</span>
-          <ArrowUpRight className="w-4 h-4 text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </Link>
       </div>
     </section>
   );

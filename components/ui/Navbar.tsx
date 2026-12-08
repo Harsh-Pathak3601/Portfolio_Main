@@ -1,10 +1,10 @@
 "use client";
-import React, { useState } from "react";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { FaFilePdf } from "react-icons/fa";
+import { Menu, X } from "lucide-react";
 
 export const Navbar = ({
   navItems,
@@ -13,48 +13,73 @@ export const Navbar = ({
   navItems: { name: string; link: string }[];
   className?: string;
 }) => {
-  const { scrollY } = useScroll();
-  const [visible, setVisible] = useState(true);
+  const { scrollYProgress } = useScroll();
   const [active, setActive] = useState("Home");
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (current) => {
-    const direction = current - lastScrollY;
-    if (current < 50) {
-      setVisible(true);
-    } else if (direction > 0 && !isOpen) {
-      setVisible(false);
-    } else {
-      setVisible(true);
+  // Scroll-spy tracking across sections
+  useEffect(() => {
+    const sectionIds = navItems.map((item) => item.link.replace("#", ""));
+
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 140;
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActive(navItems[i].name);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [navItems]);
+
+  const handleNavClick = (name: string, link: string) => {
+    setActive(name);
+    setIsOpen(false);
+    const id = link.replace("#", "");
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
     }
-    setLastScrollY(current);
-  });
+  };
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.3 }}
-        className={cn(
-          "fixed top-6 inset-x-4 md:inset-x-0 mx-auto z-[5000] flex flex-col md:flex-row items-center justify-between",
-          "max-w-7xl md:max-w-fit px-6 py-3 rounded-[2rem] md:rounded-full shadow-2xl transition-all duration-300",
-          "backdrop-blur-2xl border bg-background/40 border-primary/20 hover:border-primary/40",
-          className
-        )}
-      >
-        {/* Logo Section */}
-        <div className="flex w-full md:w-auto items-center justify-between px-2">
+    <header
+      className={cn(
+        "sticky top-0 z-40 w-full bg-[#F4EEE5]/95 backdrop-blur-md border-b border-[#352A28]/20",
+        className
+      )}
+    >
+      {/* 1. Top Scroll-Progress Thread */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#702C43] origin-left z-50 pointer-events-none"
+        style={{ scaleX: scrollYProgress }}
+      />
+
+      {/* 2. Double-Ruled Masthead */}
+      <div className="w-full border-b border-[#352A28]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+          {/* 3. Left Brand Wordmark */}
           <Link
-            href="#Home"
-            onClick={() => setActive("Home")}
-            className="group flex items-center gap-3 md:mr-6 outline-none"
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("Home", "#home");
+            }}
+            className="group flex items-center gap-3 outline-none shrink-0"
           >
             <div className="relative">
-              <div className="absolute -inset-1 bg-primary/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="relative flex items-center justify-center w-10 h-10 border border-border rounded-xl bg-secondary/30 backdrop-blur-sm group-hover:border-primary transition-colors duration-300">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-6 h-6 text-foreground group-hover:text-primary transition-colors duration-300">
+              <div className="relative flex items-center justify-center w-10 h-10 border border-[#352A28]/25 rounded-xl bg-[#E6D5BE]/45 group-hover:border-[#702C43] transition-colors duration-300">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  className="w-6 h-6 text-[#352A28] group-hover:text-[#702C43] transition-colors duration-300"
+                >
                   <motion.path
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
@@ -78,99 +103,132 @@ export const Navbar = ({
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     d="M7 12H12M17 12H15"
-                    className="stroke-primary"
+                    className="stroke-[#702C43]"
                   />
                 </svg>
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="text-foreground font-bold tracking-[0.25em] text-xl leading-none transition-all duration-300 group-hover:tracking-[0.35em] group-hover:text-primary">
+              <span className="font-serif text-[#352A28] font-bold tracking-[0.25em] text-xl leading-none transition-all duration-300 group-hover:tracking-[0.35em] group-hover:text-[#702C43]">
                 HARSH
               </span>
               <div className="flex items-center gap-1 mt-1">
-                <div className="h-[1px] w-full bg-gradient-to-r from-primary to-transparent" />
-                <div className="h-1 w-1 rounded-full bg-primary animate-pulse shadow-[0_0_8px_hsl(var(--primary))]" />
+                <div className="h-[1px] w-full bg-gradient-to-r from-[#702C43] to-transparent" />
+                <div className="h-1 w-1 rounded-full bg-[#702C43] animate-pulse" />
               </div>
             </div>
           </Link>
 
-          <button onClick={() => setIsOpen(!isOpen)} className="md:hidden p-2 text-foreground/80 transition-colors focus:outline-none ">
-            {isOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Desktop Nav Links */}
-        <div className="hidden md:flex items-center gap-2">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.link.toLowerCase()}
-              onClick={() => setActive(item.name)}
-              className="relative px-5 py-2 text-xs font-bold uppercase tracking-widest transition-colors text-foreground/60 hover:text-primary"
-            >
-              <AnimatePresence>
-                {active === item.name && (
-                  <motion.div
-                    /* layoutId removed to keep pill stationary */
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute inset-0 bg-primary/10 rounded-full border border-primary/20 shadow-[0_0_20px_rgba(var(--primary),0.1)]"
-                  />
-                )}
-              </AnimatePresence>
-              <span className="relative z-10">{item.name}</span>
-            </Link>
-          ))}
-
-          {/* Desktop Resume Button */}
-          <Link
-            href="/Harsh_Pathak_Resume.pdf"
-            target="_blank"
-            className="ml-2 flex items-center gap-2 px-5 py-2 text-xs font-bold uppercase tracking-widest rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20"
+          {/* 4. Center Hanging Bookmark Ribbon Tabs */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center h-full gap-1 lg:gap-2"
           >
-            <FaFilePdf size={14} />
-            Resume
-          </Link>
-        </div>
-
-        {/* Mobile Menu Dropdown */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="md:hidden w-full overflow-hidden flex flex-col gap-4 mt-4 pb-4 px-2"
-            >
-              {navItems.map((item) => (
-                <Link
+            {navItems.map((item) => {
+              const isActive = active === item.name;
+              return (
+                <a
                   key={item.name}
-                  href={item.link.toLowerCase()}
-                  onClick={() => { setActive(item.name); setIsOpen(false); }}
+                  href={item.link}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.name, item.link);
+                  }}
                   className={cn(
-                    "text-lg font-bold border-b border-border/50 pb-2 transition-colors",
-                    active === item.name ? "text-primary" : "text-foreground/40"
+                    "relative h-full flex items-center px-3.5 lg:px-4 uppercase tracking-[0.14em] text-xs font-semibold transition-colors duration-200",
+                    isActive
+                      ? "text-[#F4EEE5]"
+                      : "text-[#352A28]/75 hover:text-[#702C43]"
                   )}
                 >
-                  {item.name}
-                </Link>
-              ))}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-bookmark"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-x-0 top-0 -bottom-2.5 bg-[#702C43] bookmark-ribbon -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{item.name}</span>
+                </a>
+              );
+            })}
+          </nav>
 
-              {/* Mobile Resume Button */}
-              <Link
+          {/* 5. Right Chamfered Action Button + Mobile Toggle */}
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="/Harsh_Pathak_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#352A28] hover:bg-[#702C43] text-[#F4EEE5] font-mono text-xs font-medium uppercase tracking-[0.12em] chamfer-btn transition-colors duration-200"
+            >
+              <span>Resume</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              className="md:hidden p-2 border border-[#352A28]/25 rounded-sm text-[#352A28] hover:border-[#702C43] hover:text-[#702C43] transition-colors"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 6. Responsive Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden w-full bg-[#F4EEE5] border-b border-[#352A28]/20 max-h-[calc(100vh-4.5rem)] overflow-y-auto"
+          >
+            <div className="px-4 py-4 flex flex-col gap-1">
+              {navItems.map((item, idx) => {
+                const isActive = active === item.name;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.link}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.name, item.link);
+                    }}
+                    className={cn(
+                      "flex items-center justify-between px-4 py-3 border rounded-sm uppercase tracking-[0.14em] text-xs font-semibold transition-all",
+                      isActive
+                        ? "bg-[#702C43] text-[#F4EEE5] border-[#702C43]"
+                        : "bg-[#F4EEE5] text-[#352A28] border-[#352A28]/15 hover:border-[#702C43] hover:text-[#702C43]"
+                    )}
+                  >
+                    <span>{item.name}</span>
+                    <span className="font-mono text-[10px] opacity-70 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </a>
+                );
+              })}
+
+              <a
                 href="/Harsh_Pathak_Resume.pdf"
                 target="_blank"
-                className="flex items-center justify-center gap-3 py-4 mt-2 rounded-2xl bg-primary text-primary-foreground font-bold tracking-widest uppercase text-sm"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="mt-3 flex items-center justify-center gap-2 py-3 bg-[#352A28] hover:bg-[#702C43] text-[#F4EEE5] font-mono text-xs font-medium uppercase tracking-[0.14em] chamfer-btn transition-colors"
               >
-                <FaFilePdf size={18} />
-                View Resume
-              </Link>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-    </AnimatePresence>
+                <span>Resume</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
