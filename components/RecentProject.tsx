@@ -254,14 +254,15 @@ export const RecentProjects = () => {
                   })}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setViewMode("grid")}
+                <a
+                  href="https://github.com/Harsh-Pathak3601"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#F4EEE5]/25 hover:border-[#702C43] bg-[#F4EEE5]/5 hover:bg-[#702C43] text-[#F4EEE5] font-sans text-sm font-medium rounded-full transition-all duration-200"
                 >
                   <span>View Full Archive</span>
                   <ArrowUpRight size={15} className="text-[#C58F91]" />
-                </button>
+                </a>
               </div>
             </motion.div>
           ) : (
